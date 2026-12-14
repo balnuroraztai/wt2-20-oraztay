@@ -1,0 +1,32 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "studentName": "Balnur Oraztay",
+    "studentId": "ID252146",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 14,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 80,
+      "category": "eligible",
+      "remainingMisses": 2
+    },
+    "createdAt": "2026-12-14T12:00:00.000Z"
+  },
+  {
+    "id": "736759e0-97db-4680-9b51-59ff1318e5dd",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 14,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 80,
+      "category": "eligible",
+      "remainingMisses": 2
+    },
+    "createdAt": "2026-12-14T12:33:20.669Z"
+  }
+]
