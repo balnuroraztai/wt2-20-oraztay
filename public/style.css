@@ -97,3 +97,15 @@ a:hover {
     font-size: 20px;
     margin: 15px 0;
 }
+footer {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    color: #6247aa;
+    font-size: 13px;
+}
+
+footer p {
+    color: #6247aa;
+    margin: 5px 0;
+}

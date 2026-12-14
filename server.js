@@ -11,7 +11,17 @@ const PORT = process.env.PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
+    
+    const startTime = process.hrtime.bigint();
 
+    res.on("finish", () => {
+        const elapsedMs =
+            Number(process.hrtime.bigint() - startTime) / 1e6;
+
+        console.log(
+            `${new Date().toISOString()} ${req.method} ${url.pathname} ${res.statusCode} ${elapsedMs.toFixed(1)}ms`
+        );
+    });
     try {
         if (req.method === "GET" && url.pathname === "/") {
             const html = await fs.readFile(
@@ -227,29 +237,106 @@ const server = http.createServer(async (req, res) => {
                 </html>
             `);
         }
+       
+        if (req.method === "GET" && url.pathname === "/about") {
+            return sendHtml(res, 200, `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport"
+                          content="width=device-width, initial-scale=1.0">
+                    <title>About</title>
+                    <link rel="stylesheet" href="/style.css">
+                </head>
+                <body>
+                    <main class="container">
+                        <h1>About the Project</h1>
+
+                        <p><strong>Student:</strong> Balnur Oraztay</p>
+                        <p><strong>Student ID:</strong> ID252146 </p>
+                        <p><strong>University:</strong> Astana IT University</p>
+                        <p><strong>Course:</strong> Web Technologies 2 (Back End)</p>
+                        <p><strong>Assignment:</strong> 1</p>
+                        <p><strong>Variant:</strong> 20</p>
+                        <p><strong>Domain:</strong> Student Clubs and Attendance</p>
+
+                        <a href="/">Back to Home</a>
+                    </main>
+                </body>
+                </html>
+            `);
+        }
 
 
-        return sendHtml(res, 404, "<h1>404 - Not Found</h1>");
 
-   } catch (error) {
-    if (error.statusCode === 413) {
-        res.setHeader("Connection", "close");
+        const allowedMethods = {
+            "/": ["GET"],
+            "/style.css": ["GET"],
+            "/calculate": ["POST"],
+            "/api/calculate": ["GET"],
+            "/api/history": ["GET", "DELETE"],
+            "/history": ["GET"],
+            "/about": ["GET"]
+        };
 
-        return sendHtml(res, 413, `
-            <h1>413 - Payload Too Large</h1>
-            <p>Request body must not exceed 10 KB.</p>
-            <a href="/">Calculate again</a>
+        const isApi = url.pathname.startsWith("/api/");
+
+        if (Object.hasOwn(allowedMethods, url.pathname)) {
+            const methods = allowedMethods[url.pathname];
+
+            res.setHeader("Allow", methods.join(", "));
+
+            if (isApi) {
+                return sendJson(res, 405, {
+                    error: "MethodNotAllowed"
+                });
+            }
+
+            return sendHtml(res, 405, `
+                <h1>405 - Method Not Allowed</h1>
+                <p>This HTTP method is not supported.</p>
+                <a href="/">Back to Home</a>
+            `);
+        }
+
+        if (isApi) {
+            return sendJson(res, 404, {
+                error: "NotFound"
+            });
+        }
+
+        return sendHtml(res, 404, `
+            <h1>404 - Not Found</h1>
+            <p>The requested page does not exist.</p>
+            <a href="/">Back to Home</a>
+        `);
+
+    } catch (error) {
+        if (error.statusCode === 413) {
+            res.setHeader("Connection", "close");
+
+            return sendHtml(res, 413, `
+                <h1>413 - Payload Too Large</h1>
+                <p>Request body must not exceed 10 KB.</p>
+                <a href="/">Calculate again</a>
+            `);
+        }
+
+        console.error(error);
+
+        if (url.pathname.startsWith("/api/")) {
+            return sendJson(res, 500, {
+                error: "InternalServerError"
+            });
+        }
+
+        return sendHtml(res, 500, `
+            <h1>500 - Internal Server Error</h1>
+            <p>Something went wrong.</p>
+            <a href="/">Return to main page</a>
         `);
     }
-
-    console.error(error);
-
-    return sendHtml(res, 500, `
-        <h1>500 - Internal Server Error</h1>
-        <p>Something went wrong.</p>
-        <a href="/">Return to main page</a>
-    `);
-}
 });
 
 server.listen(PORT, () => {
