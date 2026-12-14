@@ -30,6 +30,35 @@
 
         <a href="/history">View Calculation History</a>
         <a href="/about">About the Project</a>
-    </main>
+        </main>
+
+    <script>
+        const total = document.getElementById('totalSessions');
+        const attended = document.getElementById('attendedSessions');
+        const excused = document.getElementById('excusedAbsences');
+
+        function validateAttendance() {
+            const t = Number(total.value);
+            const a = Number(attended.value);
+            const e = Number(excused.value);
+
+            attended.max = t;
+            excused.max = t;
+
+            excused.setCustomValidity('');
+
+            if (a + e > t) {
+                excused.setCustomValidity(
+                    'Attended sessions and excused absences cannot exceed total sessions.'
+                );
+            }
+        }
+
+        [total, attended, excused].forEach(input => {
+            input.addEventListener('input', validateAttendance);
+        });
+
+        validateAttendance();
+    </script>
 </body>
 </html>

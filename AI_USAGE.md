@@ -2,12 +2,6 @@
 
 ## AI Tool Used
 
-ChatGPT (OpenAI)
-
-# AI Usage Disclosure
-
-## AI Tool Used
-
 ChatGPT (OpenAI).
 
 ## AI Assistance
