@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance Calculator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Student Clubs and Attendance</h1>
+        <p>Calculate your attendance and eligibility.</p>
+
+        <form action="/calculate" method="POST">
+            <label for="totalSessions">Total sessions</label>
+            <input type="number" id="totalSessions"
+                   name="totalSessions" min="1" required>
+
+            <label for="attendedSessions">Attended sessions</label>
+            <input type="number" id="attendedSessions"
+                   name="attendedSessions" min="0" required>
+
+            <label for="excusedAbsences">Excused absences</label>
+            <input type="number" id="excusedAbsences"
+                   name="excusedAbsences" min="0" value="0" required>
+
+            <button type="submit">Calculate Attendance</button>
+        </form>
+
+        <a href="/history">View Calculation History</a>
+        <a href="/about">About the Project</a>
+    </main>
+</body>
+</html>
