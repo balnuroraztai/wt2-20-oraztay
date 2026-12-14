@@ -80,3 +80,20 @@ a {
 a:hover {
     text-decoration: underline;
 }
+.history-item {
+    background-color: #f8f4fc;
+    border: 1px solid #dac3e8;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.history-item p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.history-item h2 {
+    font-size: 20px;
+    margin: 15px 0;
+}

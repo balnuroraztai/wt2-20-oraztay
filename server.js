@@ -4,8 +4,8 @@ const path = require("node:path");
 
 const { calculateAttendance } = require("./lib/calculator");
 const { validateInput } = require("./lib/validate");
-const { readHistory, saveCalculation } = require("./lib/storage");
-const { sendHtml, sendJson, readBody } = require("./lib/http-utils");
+const { readHistory, saveCalculation, clearHistory } = require("./lib/storage");
+const { sendHtml, sendJson, readBody, parseQuery } = require("./lib/http-utils");
 
 const PORT = process.env.PORT || 3000;
 
@@ -18,6 +18,7 @@ const server = http.createServer(async (req, res) => {
                 path.join(__dirname, "public", "index.html"),
                 "utf8"
             );
+            
 
             return sendHtml(res, 200, html);
         }
@@ -116,6 +117,111 @@ const server = http.createServer(async (req, res) => {
 
                         <a href="/">Calculate again</a>
                         <a href="/history">View Calculation History</a>
+                    </main>
+                </body>
+                </html>
+            `);
+        }
+
+        
+        if (req.method === "GET" && url.pathname === "/api/calculate") {
+            const input = parseQuery(url.searchParams);
+            const validation = validateInput(input);
+
+            if (!validation.ok) {
+                return sendJson(res, 400, {
+                    error: "ValidationError",
+                    details: validation.errors
+                });
+            }
+
+            const result = calculateAttendance(validation.values);
+            const record = await saveCalculation(
+                validation.values,
+                result
+            );
+
+            return sendJson(res, 200, {
+                input: validation.values,
+                result: result,
+                calculatedAt: record.createdAt
+            });
+        }
+        
+        if (req.method === "GET" && url.pathname === "/api/history") {
+            const rawLimit = url.searchParams.get("limit");
+            const limit = rawLimit === null ? 20 : Number(rawLimit);
+
+            if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+                return sendJson(res, 400, {
+                    error: "ValidationError",
+                    details: {
+                        limit: "Limit must be an integer between 1 and 100"
+                    }
+                });
+            }
+
+            const history = await readHistory();
+
+            const records = history
+                .slice()
+                .reverse()
+                .slice(0, limit);
+
+            return sendJson(res, 200, records);
+        }
+            if (req.method === "DELETE" && url.pathname === "/api/history") {
+            await clearHistory();
+
+            res.writeHead(204);
+            return res.end();
+        }
+
+        if (req.method === "GET" && url.pathname === "/history") {
+            const history = await readHistory();
+            const records = history.slice().reverse().slice(0, 10);
+
+            const items = records.map(record => {
+                const color =
+                    record.result.category === "eligible" ? "#15803d" :
+                    record.result.category === "at risk" ? "#a16207" :
+                    "#dc2626";
+
+                return `
+                    <div class="history-item">
+                        <p>Total sessions: ${record.input.totalSessions}</p>
+                        <p>Attended sessions: ${record.input.attendedSessions}</p>
+                        <p>Excused absences: ${record.input.excusedAbsences}</p>
+
+                        <h2 style="color:${color}; text-align:center">
+                            ${record.result.attendancePercentage}% —
+                            ${record.result.category.toUpperCase()}
+                        </h2>
+
+                        <p>Remaining misses: ${record.result.remainingMisses}</p>
+                        <p>${new Date(record.createdAt).toLocaleString()}</p>
+                    </div>
+                `;
+            }).join("");
+
+            return sendHtml(res, 200, `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport"
+                          content="width=device-width, initial-scale=1.0">
+                    <title>Calculation History</title>
+                    <link rel="stylesheet" href="/style.css">
+                </head>
+                <body>
+                    <main class="container">
+                        <h1>Calculation History</h1>
+                        <p>Last 10 attendance calculations</p>
+
+                        ${items || "<p>No calculations yet.</p>"}
+
+                        <a href="/">Calculate again</a>
                     </main>
                 </body>
                 </html>
