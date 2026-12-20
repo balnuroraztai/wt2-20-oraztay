@@ -35,6 +35,14 @@ function errorHandler(err, req, res, next) {
             ...(err.errors ? { errors: err.errors } : {})
         });
     }
+    if (status === 400 && err.calculatorValues) {
+    return res.status(400).render('calculator', {
+        title: 'Attendance Calculator',
+        values: err.calculatorValues,
+        errors: err.errors || {},
+        result: null
+    });
+}
 
     if (
         req.method === 'POST' &&

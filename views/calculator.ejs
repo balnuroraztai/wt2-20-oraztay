@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+
+<section class="card calculator-card">
+
+    <h1>Attendance Calculator</h1>
+
+    <p class="calculator-description">
+        Calculate your attendance percentage and eligibility.
+        Students need at least 70% attendance.
+    </p>
+
+    <form action="/calculator" method="GET">
+
+        <div class="form-group">
+            <label for="totalSessions">
+                Total Sessions
+            </label>
+
+            <input
+                type="number"
+                id="totalSessions"
+                name="totalSessions"
+                min="1"
+                step="1"
+                value="<%= values.totalSessions ?? '' %>"
+                required
+            >
+
+            <% if (errors.totalSessions) { %>
+                <small class="field-error">
+                    <%= errors.totalSessions %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="attendedSessions">
+                Attended Sessions
+            </label>
+
+            <input
+                type="number"
+                id="attendedSessions"
+                name="attendedSessions"
+                min="0"
+                step="1"
+                value="<%= values.attendedSessions ?? '' %>"
+                required
+            >
+
+            <% if (errors.attendedSessions) { %>
+                <small class="field-error">
+                    <%= errors.attendedSessions %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="excusedAbsences">
+                Excused Absences
+            </label>
+
+            <input
+                type="number"
+                id="excusedAbsences"
+                name="excusedAbsences"
+                min="0"
+                step="1"
+                value="<%= values.excusedAbsences ?? 0 %>"
+                required
+            >
+
+            <% if (errors.excusedAbsences) { %>
+                <small class="field-error">
+                    <%= errors.excusedAbsences %>
+                </small>
+            <% } %>
+        </div>
+
+        <button type="submit" class="btn calculate-btn">
+            Calculate Attendance
+        </button>
+
+    </form>
+
+    <% if (result) { %>
+
+        <div class="calculator-result">
+
+            <h2>Calculation Result</h2>
+
+            <div class="attendance-percentage">
+                <%= result.attendancePercentage %>%
+            </div>
+
+            <p>
+                <strong>Status:</strong>
+
+                <span class="attendance-status <%=
+                    result.category === 'eligible'
+                        ? 'eligible'
+                        : result.category === 'at risk'
+                            ? 'at-risk'
+                            : 'not-eligible'
+                %>">
+                    <%= result.category %>
+                </span>
+            </p>
+
+            <p>
+                <strong>Remaining allowed misses:</strong>
+                <%= result.remainingMisses %>
+            </p>
+
+        </div>
+
+    <% } %>
+
+    <a href="/calculator" class="reset-link">
+        Reset Calculator
+    </a>
+
+</section>
+
+<script>
+    const total = document.getElementById('totalSessions');
+    const attended = document.getElementById('attendedSessions');
+    const excused = document.getElementById('excusedAbsences');
+
+    function validateAttendance() {
+        const t = Number(total.value);
+        const a = Number(attended.value);
+        const e = Number(excused.value);
+
+        attended.max = t;
+        excused.max = t;
+
+        excused.setCustomValidity('');
+
+        if (a + e > t) {
+            excused.setCustomValidity(
+                'Attended sessions and excused absences cannot exceed total sessions.'
+            );
+        }
+    }
+
+    [total, attended, excused].forEach(input => {
+        input.addEventListener('input', validateAttendance);
+    });
+
+    validateAttendance();
+</script>
+
+<%- include('partials/footer') %>

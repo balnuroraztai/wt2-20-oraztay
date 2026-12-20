@@ -8,6 +8,7 @@ const errorHandler = require('./middlewares/error-handler');
 const pagesRoutes = require('./routes/pages.routes');
 const clubsRoutes = require('./routes/clubs.routes');
 const apiRoutes = require('./routes/api.routes');
+const calculatorRoutes = require('./routes/calculator.routes');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(logger);
 
 app.use('/', pagesRoutes);
 app.use('/clubs', clubsRoutes);
+app.use('/calculator', calculatorRoutes);
 app.use('/api', apiRoutes);
 
 app.use(notFound);
