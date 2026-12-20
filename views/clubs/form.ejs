@@ -1,0 +1,158 @@
+<%- include('../partials/header') %>
+
+<section class="card form-card">
+
+    <h1><%= title %></h1>
+
+    <% if (message) { %>
+        <div class="error-message">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <form action="<%= action %>" method="POST">
+
+        <div class="form-group">
+            <label for="name">Club Name</label>
+
+            <input
+                id="name"
+                name="name"
+                type="text"
+                value="<%= club.name || '' %>"
+                required
+                minlength="2"
+                maxlength="100"
+            >
+
+            <% if (errors.name) { %>
+                <small class="field-error">
+                    <%= errors.name %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+
+            <select id="category" name="category" required>
+
+                <option value="">Select category</option>
+
+                <% categories.forEach(category => { %>
+                    <option
+                        value="<%= category %>"
+                        <%= club.category === category ? 'selected' : '' %>
+                    >
+                        <%= category %>
+                    </option>
+                <% }) %>
+
+            </select>
+
+            <% if (errors.category) { %>
+                <small class="field-error">
+                    <%= errors.category %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                required
+                minlength="5"
+                maxlength="500"
+            ><%= club.description || '' %></textarea>
+
+            <% if (errors.description) { %>
+                <small class="field-error">
+                    <%= errors.description %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="meetingDay">Meeting Day</label>
+
+            <select id="meetingDay" name="meetingDay" required>
+
+                <option value="">Select day</option>
+
+                <% meetingDays.forEach(day => { %>
+                    <option
+                        value="<%= day %>"
+                        <%= club.meetingDay === day ? 'selected' : '' %>
+                    >
+                        <%= day %>
+                    </option>
+                <% }) %>
+
+            </select>
+
+            <% if (errors.meetingDay) { %>
+                <small class="field-error">
+                    <%= errors.meetingDay %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="room">Room</label>
+
+            <input
+                id="room"
+                name="room"
+                type="text"
+                value="<%= club.room || '' %>"
+                required
+                maxlength="50"
+            >
+
+            <% if (errors.room) { %>
+                <small class="field-error">
+                    <%= errors.room %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="form-group">
+            <label for="maxMembers">Maximum Members</label>
+
+            <input
+                id="maxMembers"
+                name="maxMembers"
+                type="number"
+                value="<%= club.maxMembers ?? '' %>"
+                required
+                min="1"
+                max="500"
+                step="1"
+            >
+
+            <% if (errors.maxMembers) { %>
+                <small class="field-error">
+                    <%= errors.maxMembers %>
+                </small>
+            <% } %>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">
+                Save Club
+            </button>
+
+            <a href="/clubs" class="btn secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+<%- include('../partials/footer') %>

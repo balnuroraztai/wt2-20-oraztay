@@ -1,0 +1,90 @@
+[
+    {
+        "id": "a1000000-0000-4000-8000-000000000001",
+        "name": "Programming Club",
+        "category": "Technology",
+        "description": "A coding club for students, including Balnur Oraztay.",
+        "meetingDay": "Monday",
+        "room": "B201",
+        "maxMembers": 30,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000002",
+        "name": "Volleyball Club",
+        "category": "Sports",
+        "description": "Volleyball training and student competitions.",
+        "meetingDay": "Tuesday",
+        "room": "Gym 1",
+        "maxMembers": 24,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000003",
+        "name": "Debate Club",
+        "category": "Academic",
+        "description": "Public speaking and debate practice.",
+        "meetingDay": "Wednesday",
+        "room": "C105",
+        "maxMembers": 25,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000004",
+        "name": "Music Club",
+        "category": "Arts",
+        "description": "Music practice and student performances.",
+        "meetingDay": "Thursday",
+        "room": "A302",
+        "maxMembers": 20,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000005",
+        "name": "Robotics Club",
+        "category": "Technology",
+        "description": "Building robots and developing engineering projects.",
+        "meetingDay": "Friday",
+        "room": "B305",
+        "maxMembers": 18,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000006",
+        "name": "English Speaking Club",
+        "category": "Academic",
+        "description": "Improving English communication skills.",
+        "meetingDay": "Monday",
+        "room": "C204",
+        "maxMembers": 35,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000007",
+        "name": "Photography Club",
+        "category": "Arts",
+        "description": "Learning photography and visual storytelling.",
+        "meetingDay": "Saturday",
+        "room": "A108",
+        "maxMembers": 15,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+        "id": "a1000000-0000-4000-8000-000000000008",
+        "name": "Volunteer Club",
+        "category": "Social",
+        "description": "Organizing charity and community events.",
+        "meetingDay": "Friday",
+        "room": "C301",
+        "maxMembers": 40,
+        "createdAt": "2026-12-20T10:00:00.000Z",
+        "updatedAt": "2026-12-20T10:00:00.000Z"
+    }
+]

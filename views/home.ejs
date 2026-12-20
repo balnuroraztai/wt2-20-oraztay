@@ -1,0 +1,41 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+    <span class="tag">Student Life</span>
+
+    <h1>Discover Your Campus Community</h1>
+
+    <p>
+        Explore student clubs, discover new interests,
+        manage club information and calculate attendance.
+    </p>
+
+    <div class="actions">
+        <a href="/clubs" class="btn">Explore Clubs</a>
+        <a href="/calculator" class="btn secondary">
+            Attendance Calculator
+        </a>
+    </div>
+</section>
+
+<section class="features">
+    <article class="card">
+        <h2>Discover Clubs</h2>
+        <p>Find student clubs that match your interests.</p>
+        <a href="/clubs">View clubs</a>
+    </article>
+
+    <article class="card">
+        <h2>Manage Clubs</h2>
+        <p>Create, edit and manage student organizations.</p>
+        <a href="/clubs/new">Create a club</a>
+    </article>
+
+    <article class="card">
+        <h2>Track Attendance</h2>
+        <p>Calculate attendance using the attendance calculator.</p>
+        <a href="/calculator">Open calculator</a>
+    </article>
+</section>
+
+<%- include('partials/footer') %>
