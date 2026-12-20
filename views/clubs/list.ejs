@@ -1,0 +1,130 @@
+<%- include('../partials/header') %>
+
+<div class="page-heading">
+    <div>
+        <h1>Student Clubs</h1>
+        <p>Discover and manage campus organizations.</p>
+    </div>
+
+    <a href="/clubs/new" class="btn">+ Create Club</a>
+</div>
+
+<% if (message === 'deleted') { %>
+    <div class="success-message">
+        Club deleted successfully.
+    </div>
+<% } %>
+
+<form action="/clubs" method="GET" class="filter-form">
+
+    <div class="form-group">
+        <label for="q">Search</label>
+        <input
+            type="text"
+            id="q"
+            name="q"
+            placeholder="Search clubs..."
+            value="<%= query.q || '' %>"
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="category">Category</label>
+
+        <select id="category" name="category">
+            <option value="">All categories</option>
+
+            <% categories.forEach(category => { %>
+                <option
+                    value="<%= category %>"
+                    <%= query.category === category ? 'selected' : '' %>
+                >
+                    <%= category %>
+                </option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="sort">Sort by</label>
+
+        <select id="sort" name="sort">
+            <option value="name"
+                <%= !query.sort || query.sort === 'name' ? 'selected' : '' %>>
+                Name
+            </option>
+
+            <option value="maxMembers"
+                <%= query.sort === 'maxMembers' ? 'selected' : '' %>>
+                Maximum members
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="order">Order</label>
+
+        <select id="order" name="order">
+            <option value="asc"
+                <%= query.order !== 'desc' ? 'selected' : '' %>>
+                Ascending
+            </option>
+
+            <option value="desc"
+                <%= query.order === 'desc' ? 'selected' : '' %>>
+                Descending
+            </option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn">Apply</button>
+    <a href="/clubs" class="btn secondary">Reset</a>
+
+</form>
+
+<p class="result-count">
+    Found <%= clubs.length %> club(s)
+</p>
+
+<div class="club-grid">
+
+    <% clubs.forEach(club => { %>
+
+        <article class="card club-card">
+
+            <span class="tag"><%= club.category %></span>
+
+            <h2><%= club.name %></h2>
+
+            <p><%= club.description %></p>
+
+            <p>
+                <strong>Meeting:</strong>
+                <%= club.meetingDay %>
+            </p>
+
+            <p>
+                <strong>Room:</strong>
+                <%= club.room %>
+            </p>
+
+            <p>
+                <strong>Maximum members:</strong>
+                <%= club.maxMembers %>
+            </p>
+
+            <a href="/clubs/<%= club.id %>" class="btn">
+                View Details
+            </a>
+
+        </article>
+
+    <% }) %>
+
+</div>
+
+<% if (clubs.length === 0) { %>
+    <p class="empty-state">No clubs found.</p>
+<% } %>
+
+<%- include('../partials/footer') %>

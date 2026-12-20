@@ -1,4 +1,4 @@
-# Student Clubs and Attendance Calculator
+# Student Clubs and Attendance
 
 ## Project Information
 
@@ -6,65 +6,47 @@
 - Student ID: ID252146
 - University: Astana IT University
 - Course: Web Technologies 2 (Back End)
-- Assignment: Assignment 1 — Server-Side Fundamentals
+- Assignment: Assignment 2 — Express and MVC
 - Variant: 20 — Student Clubs and Attendance
 
 ## Project Description
 
-This project is a server-side attendance calculator developed
-using Node.js without external runtime dependencies.
+This project is a web application for managing student clubs
+and calculating student attendance.
 
-The application calculates student attendance percentage,
-determines eligibility status, and calculates the number
-of remaining allowed absences.
-
-It also provides a REST API, input validation, calculation
-history, error handling, and request logging.
+It extends Assignment 1 using Express 5, EJS, MVC architecture,
+CRUD operations, custom middleware, and JSON file storage.
+The original attendance calculation logic is preserved.
 
 ## Features
 
-- Attendance calculation
-- Server-side and client-side input validation
-- Eligibility classification
+- Create, read, update, and delete student clubs
+- Search, filter, and sort clubs
+- Server-side input validation
+- Unique club name validation
 - JSON file storage
-- Calculation history
 - REST API
+- Custom middleware
 - HTTP error handling
 - Request logging
+- XSS protection using EJS escaping
+- Attendance calculator
 - Automated unit tests
 - Responsive user interface
-
-## Calculation Logic
-
-Attendance percentage is calculated as:
-
-Attendance = (Attended Sessions + Excused Absences)
-             / Total Sessions * 100
-
-Eligibility categories:
-
-- Eligible: 75% or higher
-- At risk: from 70% to below 75%
-- Not eligible: below 70%
-
-In this implementation, excused absences count toward
-effective attendance. Remaining allowed misses represent
-additional future sessions that can be missed without
-reducing attendance below 70%.
 
 ## Technologies
 
 - Node.js
+- Express 5
+- EJS
 - JavaScript
-- HTML
-- CSS
+- HTML and CSS
 - JSON
 - Git and GitHub
-- Postman
 
 ## Installation and Running
 
-Install the project:
+Install dependencies:
 
 ```bash
 npm install
@@ -80,51 +62,131 @@ Open the application:
 
 http://localhost:3000
 
-Development mode:
-
-```bash
-npm run dev
-```
-
-Run unit tests:
+Run tests:
 
 ```bash
 npm test
 ```
 
-The default server port is 3000.
-It can be changed using the PORT environment variable.
+## Project Architecture
+
+The application follows MVC architecture with additional
+service and repository layers.
+
+| Layer | Responsibility |
+|-------|----------------|
+| Routes | HTTP routing |
+| Controllers | Request and response handling |
+| Services | Business logic |
+| Repositories | Data storage |
+| Views | EJS page rendering |
+| Middleware | Validation, logging, and error handling |
+
+## Main Resource
+
+The main resource is a student club.
+
+Each club contains:
+
+- id (UUID)
+- name
+- category
+- description
+- meetingDay
+- room
+- maxMembers
+- createdAt
+- updatedAt
+
+The application includes eight initial student clubs.
+
+## Web Routes
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | / | Home page |
+| GET | /clubs | List all clubs |
+| GET | /clubs/new | Create club form |
+| POST | /clubs | Create a club |
+| GET | /clubs/:id | Club details |
+| GET | /clubs/:id/edit | Edit club form |
+| POST | /clubs/:id | Update a club |
+| POST | /clubs/:id/delete | Delete a club |
+| GET | /calculator | Attendance calculator |
+| GET | /about | Project information |
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | / | Main calculation form |
-| GET | /style.css | CSS stylesheet |
-| POST | /calculate | Calculate attendance |
-| GET | /api/calculate | Calculate attendance in JSON format |
-| GET | /api/history | Retrieve calculation history |
-| DELETE | /api/history | Clear calculation history |
-| GET | /history | Display recent calculations |
-| GET | /about | Display project and student information |
+| GET | /api/clubs | Retrieve all clubs |
+| GET | /api/clubs/:id | Retrieve a specific club |
+| GET | /api/calculate | Calculate attendance |
+
+## Search, Filter, and Sort
+
+The application supports the following query parameters:
+
+- q — search by club name
+- category — filter by category
+- sort — sort by name or maxMembers
+- order — ascending or descending order
+
+Example:
+
+```text
+/api/clubs?category=Sports&sort=name&order=asc
+```
+
+## Custom Middleware
+
+- logger — logs HTTP requests
+- validate — validates user input
+- load-item — loads a club by ID
+- not-found — handles unknown routes
+- error-handler — handles application errors
+
+## Business Rule
+
+Club names must be unique.
+
+Creating or updating a club with an existing name
+returns HTTP 409 Conflict.
 
 ## HTTP Status Codes
 
 | Status | Description |
 |--------|-------------|
 | 200 | Successful request |
-| 204 | History successfully deleted |
+| 303 | Successful form submission redirect |
 | 400 | Validation error |
 | 404 | Resource not found |
-| 405 | Method not allowed |
-| 413 | Request body exceeds 10 KB |
+| 409 | Duplicate club name |
 | 500 | Internal server error |
 
-## API Example
+## Attendance Calculator
 
-GET /api/calculate?totalSessions=20&attendedSessions=14&excusedAbsences=2
+The original calculation logic from Assignment 1
+is preserved in lib/calculator.js.
 
-Expected calculation result:
+Formula:
+
+Attendance = (Attended Sessions + Excused Absences)
+             / Total Sessions * 100
+
+Eligibility categories:
+
+- Eligible: 75% or higher
+- At risk: from 70% to below 75%
+- Not eligible: below 70%
+
+API example:
+
+```text
+/api/calculate?totalSessions=20&attendedSessions=14&excusedAbsences=2
+```
+
+Expected result:
 
 ```json
 {
@@ -136,42 +198,62 @@ Expected calculation result:
 
 ## Data Storage
 
-Successful calculations are stored in data/history.json.
-Each calculation contains a unique ID, input values,
-calculation results, and a creation timestamp.
+Student club data is stored in a JSON file.
+The repository layer manages data access, while
+the service layer handles business logic.
 
-Asynchronous file operations and a write queue are used
-to manage calculation history.
+## Security
+
+User input is validated on the server.
+EJS escaped expressions are used to prevent
+the execution of user-provided HTML and scripts.
 
 ## Testing
 
-The project uses the built-in Node.js test runner.
+The original calculator unit tests from Assignment 1
+are preserved.
 
-API endpoints were manually tested using Postman and curl,
-including successful requests, validation errors,
-history deletion, and HTTP error handling.
+Manual testing checklist:
+
+- CRUD operations
+- Search, filter, and sorting
+- Input validation
+- Duplicate club names
+- 404 error handling
+- XSS protection
+- Attendance calculator
+- JSON API endpoints
+
+Run automated tests:
+
+```bash
+npm test
+```
 
 ## Screenshots
 
-### Main Calculation Form
+### Club List and Filtering
 
-![Main Form](screenshots/form.png)
-
-### Calculation Result
-
-![Calculation Result](screenshots/result.png)
+![Club List](screenshots/a2-list-filters.png)
 
 ### Validation Error
 
-![Validation Error](screenshots/validation.png)
+![Validation Error](screenshots/a2-validation.png)
 
-### Postman API Test
+### Club Details
 
-![Postman API](screenshots/postman.png)
+![Club Details](screenshots/a2-details.png)
+
+### 404 Error
+
+![404 Error](screenshots/a2-404.png)
+
+### XSS Protection
+
+![XSS Protection](screenshots/a2-xss.png)
 
 ## Conclusion
 
-This project demonstrates the fundamental principles of
-server-side development using Node.js, including HTTP
-routing, input validation, data processing, asynchronous
-file storage, error handling, and API development.
+This project demonstrates server-side development
+using Express, EJS, MVC architecture, CRUD operations,
+JSON storage, REST API, and custom middleware.

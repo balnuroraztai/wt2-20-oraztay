@@ -1,0 +1,74 @@
+<%- include('../partials/header') %>
+
+<% if (message === 'created') { %>
+    <div class="success-message">
+        Club created successfully.
+    </div>
+<% } %>
+
+<% if (message === 'updated') { %>
+    <div class="success-message">
+        Club updated successfully.
+    </div>
+<% } %>
+
+<section class="card">
+
+    <span class="tag"><%= club.category %></span>
+
+    <h1><%= club.name %></h1>
+
+    <p><%= club.description %></p>
+
+    <div class="details">
+        <p>
+            <strong>Meeting day:</strong>
+            <%= club.meetingDay %>
+        </p>
+
+        <p>
+            <strong>Room:</strong>
+            <%= club.room %>
+        </p>
+
+        <p>
+            <strong>Maximum members:</strong>
+            <%= club.maxMembers %>
+        </p>
+
+        <p>
+            <strong>Created at:</strong>
+            <%= club.createdAt %>
+        </p>
+
+        <p>
+            <strong>Updated at:</strong>
+            <%= club.updatedAt %>
+        </p>
+    </div>
+
+    <div class="actions">
+
+        <a href="/clubs/<%= club.id %>/edit" class="btn">
+            Edit Club
+        </a>
+
+        <form
+            action="/clubs/<%= club.id %>/delete"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to delete this club?')"
+        >
+            <button type="submit" class="btn danger">
+                Delete Club
+            </button>
+        </form>
+
+        <a href="/clubs" class="btn secondary">
+            Back to Clubs
+        </a>
+
+    </div>
+
+</section>
+
+<%- include('../partials/footer') %>
