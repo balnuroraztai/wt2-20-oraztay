@@ -4,6 +4,7 @@ const controller = require('../controllers/clubs.controller');
 const calculatorController = require('../controllers/calculator.controller');
 const loadItem = require('../middlewares/load-item');
 const validate = require('../middlewares/validate');
+const membershipsController = require('../controllers/memberships.controller');
 
 const router = express.Router();
 
@@ -35,7 +36,11 @@ clubsRouter.delete(
     loadItem,
     controller.remove
 );
-
+clubsRouter.post(
+    '/:id/join',
+    loadItem,
+    membershipsController.join
+);
 router.use('/clubs', clubsRouter);
 
 router.get('/calculate', calculatorController.calculate);
