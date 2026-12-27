@@ -1,0 +1,228 @@
+{
+  "info": {
+    "_postman_id": "e1a71e35-b195-4483-89f0-4c68f0e4db5c",
+    "name": "Assignment 3 - Student Clubs API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60768731",
+    "_collection_link": "https://go.postman.co/collection/60768731-e1a71e35-b195-4483-89f0-4c68f0e4db5c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get All Clubs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/clubs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Club by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Club",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Digital Media Club\",\n  \"category\": \"Arts\",\n  \"description\": \"Digital media and creative projects.\",\n  \"meetingDay\": \"Friday\",\n  \"room\": \"A305\",\n  \"maxMembers\": 30,\n  \"currentMembers\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/clubs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Club",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Digital Media Club\",\n  \"category\": \"Arts\",\n  \"description\": \"Updated digital media activities.\",\n  \"meetingDay\": \"Monday\",\n  \"room\": \"B205\",\n  \"maxMembers\": 40,\n  \"currentMembers\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/clubs/cf8b53c8-2479-49c4-8ab2-c82d9b774c50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs",
+            "cf8b53c8-2479-49c4-8ab2-c82d9b774c50"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Club",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/clubs/cf8b53c8-2479-49c4-8ab2-c82d9b774c50",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs",
+            "cf8b53c8-2479-49c4-8ab2-c82d9b774c50"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Join Club",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"549d6a23-94fb-4856-924b-3e3940aebbf9\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/clubs/a1000000-0000-4000-8000-000000000003/join",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs",
+            "a1000000-0000-4000-8000-000000000003",
+            "join"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "400 Bad Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/api/clubs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "404 Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/clubs/00000000-0000-4000-8000-000000000000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs",
+            "00000000-0000-4000-8000-000000000000"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "409 Conflict",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"549d6a23-94fb-4856-924b-3e3940aebbf9\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/clubs/a1000000-0000-4000-8000-000000000003/join",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "clubs",
+            "a1000000-0000-4000-8000-000000000003",
+            "join"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
