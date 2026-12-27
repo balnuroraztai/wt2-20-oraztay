@@ -1,59 +1,90 @@
-const fs = require('node:fs/promises');
-const path = require('node:path');
+const pool = require('../db/pool');
 
-const filePath = path.join(__dirname, '../data/clubs.json');
+const columns = `
+    id,
+    name,
+    category,
+    description,
+    meeting_day AS "meetingDay",
+    room,
+    max_members AS "maxMembers",
+    current_members AS "currentMembers",
+    created_at AS "createdAt",
+    updated_at AS "updatedAt"
+`;
 
 async function findAll() {
-    const data = await fs.readFile(filePath, 'utf8');
-    return JSON.parse(data);
+    const result = await pool.query(
+        `SELECT ${columns} FROM clubs ORDER BY name`
+    );
+
+    return result.rows;
 }
 
 async function findById(id) {
-    const clubs = await findAll();
-    return clubs.find(club => club.id === id);
-}
-
-async function saveAll(clubs) {
-    await fs.writeFile(
-        filePath,
-        JSON.stringify(clubs, null, 4),
-        'utf8'
+    const result = await pool.query(
+        `SELECT ${columns} FROM clubs WHERE id = $1`,
+        [id]
     );
+
+    return result.rows[0] || null;
 }
 
 async function create(club) {
-    const clubs = await findAll();
-    clubs.push(club);
-    await saveAll(clubs);
-    return club;
+    const result = await pool.query(
+        `INSERT INTO clubs (
+            id, name, category, description,
+            meeting_day, room, max_members
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        RETURNING ${columns}`,
+        [
+            club.id,
+            club.name,
+            club.category,
+            club.description,
+            club.meetingDay,
+            club.room,
+            club.maxMembers
+        ]
+    );
+
+    return result.rows[0];
 }
 
-async function update(id, updatedClub) {
-    const clubs = await findAll();
+async function update(id, club) {
+    const result = await pool.query(
+        `UPDATE clubs
+        SET name = $1,
+            category = $2,
+            description = $3,
+            meeting_day = $4,
+            room = $5,
+            max_members = $6,
+            updated_at = now()
+        WHERE id = $7
+        RETURNING ${columns}`,
+        [
+            club.name,
+            club.category,
+            club.description,
+            club.meetingDay,
+            club.room,
+            club.maxMembers,
+            id
+        ]
+    );
 
-    const index = clubs.findIndex(club => club.id === id);
-
-    if (index === -1) {
-        return null;
-    }
-
-    clubs[index] = updatedClub;
-    await saveAll(clubs);
-
-    return clubs[index];
+    return result.rows[0] || null;
 }
 
 async function remove(id) {
-    const clubs = await findAll();
+    const result = await pool.query(
+        'DELETE FROM clubs WHERE id = $1',
+        [id]
+    );
 
-    const filtered = clubs.filter(club => club.id !== id);
-
-    if (filtered.length === clubs.length) {
-        return false;
-    }
-
-    await saveAll(filtered);
-    return true;
+    return result.rowCount > 0;
 }
 
 module.exports = {
