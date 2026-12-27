@@ -71,6 +71,59 @@ npm start
 ```
 
 Open http://localhost:3000 in a browser.
+## Entity Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    STUDENTS ||--o{ MEMBERSHIPS : joins
+    CLUBS ||--o{ MEMBERSHIPS : contains
+
+    STUDENTS {
+        UUID id PK
+        TEXT full_name
+        TEXT student_number UK
+        TEXT email UK
+        TIMESTAMPTZ created_at
+    }
+
+    CLUBS {
+        UUID id PK
+        TEXT name UK
+        TEXT category
+        TEXT description
+        TEXT meeting_day
+        TEXT room
+        INTEGER max_members
+        INTEGER current_members
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    MEMBERSHIPS {
+        UUID id PK
+        UUID student_id FK
+        UUID club_id FK
+        TEXT role
+        TIMESTAMPTZ joined_at
+        TIMESTAMPTZ created_at
+    }
+```
+
+### Database Relationships
+
+- One student can have multiple memberships.
+- One club can have multiple memberships.
+- Students and clubs have a many-to-many relationship through the memberships table.
+- The UNIQUE constraint on (student_id, club_id) prevents duplicate memberships.
+
+### ON DELETE Choices
+
+Both foreign keys in the memberships table use ON DELETE RESTRICT.
+
+- A student cannot be deleted while associated memberships exist.
+- A club cannot be deleted while associated memberships exist.
+- This prevents accidental data loss and maintains referential integrity.
+- Existing memberships must be removed before deleting the associated student or club.
 
 ## REST API Endpoints
 
