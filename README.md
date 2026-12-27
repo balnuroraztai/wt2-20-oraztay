@@ -1,50 +1,42 @@
-# Student Clubs and Attendance
+# Assignment 3 — PostgreSQL and REST API
 
 ## Project Information
 
-- Student: Balnur Oraztay
-- Student ID: ID252146
-- University: Astana IT University
-- Course: Web Technologies 2 (Back End)
-- Assignment: Assignment 2 — Express and MVC
-- Variant: 20 — Student Clubs and Attendance
-
-## Project Description
-
-This project is a web application for managing student clubs
-and calculating student attendance.
-
-It extends Assignment 1 using Express 5, EJS, MVC architecture,
-CRUD operations, custom middleware, and JSON file storage.
-The original attendance calculation logic is preserved.
-
-## Features
-
-- Create, read, update, and delete student clubs
-- Search, filter, and sort clubs
-- Server-side input validation
-- Unique club name validation
-- JSON file storage
-- REST API
-- Custom middleware
-- HTTP error handling
-- Request logging
-- XSS protection using EJS escaping
-- Attendance calculator
-- Automated unit tests
-- Responsive user interface
+- Project: Student Clubs and Attendance
+- Variant: 20
+- Branch: a3
 
 ## Technologies
 
 - Node.js
-- Express 5
+- Express.js
 - EJS
-- JavaScript
-- HTML and CSS
-- JSON
-- Git and GitHub
+- PostgreSQL
+- pg (node-postgres)
+- dotenv
+- Git
 
-## Installation and Running
+## Database Structure
+
+The application uses PostgreSQL instead of JSON storage.
+
+The database contains three related tables:
+
+- students — stores student information.
+- clubs — stores student club information.
+- memberships — connects students and clubs.
+
+Database features:
+
+- UUID primary keys
+- Foreign keys
+- UNIQUE constraints
+- NOT NULL constraints
+- CHECK constraints
+- Database indexes
+- Many-to-many relationship
+
+## Installation and Setup
 
 Install dependencies:
 
@@ -52,177 +44,78 @@ Install dependencies:
 npm install
 ```
 
-Start the server:
+Create the PostgreSQL database:
+
+```bash
+createdb student_clubs
+```
+
+Create an environment configuration file:
+
+```bash
+cp .env.example .env
+```
+
+Configure DATABASE_URL in the .env file using your PostgreSQL credentials.
+
+Initialize the database schema and seed data:
+
+```bash
+npm run db:setup
+```
+
+Start the application:
 
 ```bash
 npm start
 ```
 
-Open the application:
+Open http://localhost:3000 in a browser.
 
-http://localhost:3000
-
-Run tests:
-
-```bash
-npm test
-```
-
-## Project Architecture
-
-The application follows MVC architecture with additional
-service and repository layers.
-
-| Layer | Responsibility |
-|-------|----------------|
-| Routes | HTTP routing |
-| Controllers | Request and response handling |
-| Services | Business logic |
-| Repositories | Data storage |
-| Views | EJS page rendering |
-| Middleware | Validation, logging, and error handling |
-
-## Main Resource
-
-The main resource is a student club.
-
-Each club contains:
-
-- id (UUID)
-- name
-- category
-- description
-- meetingDay
-- room
-- maxMembers
-- createdAt
-- updatedAt
-
-The application includes eight initial student clubs.
-
-## Web Routes
+## REST API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | / | Home page |
-| GET | /clubs | List all clubs |
-| GET | /clubs/new | Create club form |
-| POST | /clubs | Create a club |
-| GET | /clubs/:id | Club details |
-| GET | /clubs/:id/edit | Edit club form |
-| POST | /clubs/:id | Update a club |
-| POST | /clubs/:id/delete | Delete a club |
-| GET | /calculator | Attendance calculator |
-| GET | /about | Project information |
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | /api/clubs | Retrieve all clubs |
-| GET | /api/clubs/:id | Retrieve a specific club |
-| GET | /api/calculate | Calculate attendance |
-
-## Search, Filter, and Sort
-
-The application supports the following query parameters:
-
-- q — search by club name
-- category — filter by category
-- sort — sort by name or maxMembers
-- order — ascending or descending order
-
-Example:
-
-```text
-/api/clubs?category=Sports&sort=name&order=asc
-```
-
-## Custom Middleware
-
-- logger — logs HTTP requests
-- validate — validates user input
-- load-item — loads a club by ID
-- not-found — handles unknown routes
-- error-handler — handles application errors
-
-## Business Rule
-
-Club names must be unique.
-
-Creating or updating a club with an existing name
-returns HTTP 409 Conflict.
+|---|---|---|
+| GET | /api/clubs | Get all clubs |
+| GET | /api/clubs/:id | Get a club by ID |
+| POST | /api/clubs | Create a club |
+| PUT | /api/clubs/:id | Update a club |
+| DELETE | /api/clubs/:id | Delete a club |
+| POST | /api/clubs/:id/join | Join a club |
 
 ## HTTP Status Codes
 
-| Status | Description |
-|--------|-------------|
-| 200 | Successful request |
-| 303 | Successful form submission redirect |
-| 400 | Validation error |
-| 404 | Resource not found |
-| 409 | Duplicate club name |
-| 500 | Internal server error |
+- 200 OK — successful request.
+- 201 Created — resource created.
+- 204 No Content — resource deleted.
+- 400 Bad Request — invalid input.
+- 404 Not Found — resource does not exist.
+- 409 Conflict — duplicate record or resource conflict.
 
-## Attendance Calculator
+## Database Transactions
 
-The original calculation logic from Assignment 1
-is preserved in lib/calculator.js.
+The membership operation uses a PostgreSQL transaction.
 
-Formula:
+- BEGIN starts the transaction.
+- SELECT FOR UPDATE locks the club row.
+- INSERT creates a membership.
+- UPDATE increases the current member count.
+- COMMIT saves the changes.
+- ROLLBACK cancels the transaction when an error occurs.
 
-Attendance = (Attended Sessions + Excused Absences)
-             / Total Sessions * 100
+The transaction helps maintain data consistency and prevent concurrent requests from exceeding club capacity.
 
-Eligibility categories:
+## Security and Validation
 
-- Eligible: 75% or higher
-- At risk: from 70% to below 75%
-- Not eligible: below 70%
-
-API example:
-
-```text
-/api/calculate?totalSessions=20&attendedSessions=14&excusedAbsences=2
-```
-
-Expected result:
-
-```json
-{
-  "attendancePercentage": 80,
-  "category": "eligible",
-  "remainingMisses": 2
-}
-```
-
-## Data Storage
-
-Student club data is stored in a JSON file.
-The repository layer manages data access, while
-the service layer handles business logic.
-
-## Security
-
-User input is validated on the server.
-EJS escaped expressions are used to prevent
-the execution of user-provided HTML and scripts.
+- Parameterized SQL queries
+- UUID validation
+- Input validation
+- Duplicate record prevention
+- Foreign key constraints
+- Centralized error handling
+- Environment variables for database credentials
 
 ## Testing
-
-The original calculator unit tests from Assignment 1
-are preserved.
-
-Manual testing checklist:
-
-- CRUD operations
-- Search, filter, and sorting
-- Input validation
-- Duplicate club names
-- 404 error handling
-- XSS protection
-- Attendance calculator
-- JSON API endpoints
 
 Run automated tests:
 
@@ -230,30 +123,77 @@ Run automated tests:
 npm test
 ```
 
-## Screenshots
+Results:
 
-### Club List and Filtering
+- Total tests: 6
+- Passed: 6
+- Failed: 0
 
-![Club List](screenshots/a2-list-filters.png)
+Manual API testing was performed using curl and PostgreSQL queries.
 
-### Validation Error
+The successful membership request returned 201 Created and increased the club member count from 1 to 2.
 
-![Validation Error](screenshots/a2-validation.png)
-
-### Club Details
-
-![Club Details](screenshots/a2-details.png)
-
-### 404 Error
-
-![404 Error](screenshots/a2-404.png)
-
-### XSS Protection
-
-![XSS Protection](screenshots/a2-xss.png)
+A duplicate membership request returned 409 Conflict, and the member count remained unchanged.
 
 ## Conclusion
 
-This project demonstrates server-side development
-using Express, EJS, MVC architecture, CRUD operations,
-JSON storage, REST API, and custom middleware.
+Assignment 3 extends the previous application by integrating PostgreSQL, relational database constraints, REST API operations, and database transactions.
+
+## Assignment 3 Screenshots
+
+### PostgreSQL Constraints
+
+#### CHECK Constraint
+![CHECK Constraint](screenshots/postgresql_check_constraint.png)
+
+#### NOT NULL Constraint
+![NOT NULL Constraint](screenshots/postgresql_not_null_constraint.png)
+
+#### UNIQUE Constraint
+![UNIQUE Constraint](screenshots/postgresql_unique_constraint.png)
+
+#### Foreign Key Constraint
+![Foreign Key Constraint](screenshots/postgresql_foreign_key_constraint.png)
+
+### REST API Testing
+
+#### GET All Clubs
+![GET All](screenshots/api-get-all.png)
+
+#### GET Club by ID
+![GET by ID](screenshots/api-get-by-id.png)
+
+#### POST Create Club
+![POST Create](screenshots/api-post-create.png)
+
+#### PUT Update Club
+![PUT Update](screenshots/api-put.png)
+
+#### DELETE Club
+![DELETE Club](screenshots/api-delete.png)
+
+### Error Handling and Validation
+
+#### 400 Bad Request
+![400 Error](screenshots/api-400.png)
+
+#### 404 Not Found
+![404 Error](screenshots/api-404.png)
+
+#### 409 Conflict
+![409 Error](screenshots/api-409.png)
+
+#### Duplicate Club Validation
+![Duplicate Validation](screenshots/duplicate_club_validation.png)
+
+### Database Transactions
+
+#### Successful Membership Transaction
+![Transaction Success](screenshots/transaction_success.png)
+
+#### Transaction Rollback
+![Transaction Rollback](screenshots/transaction_rollback.png)
+
+### Automated Unit Tests
+
+![Unit Tests](screenshots/unit_tests.png)

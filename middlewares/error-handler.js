@@ -4,10 +4,15 @@ function errorHandler(err, req, res, next) {
     }
 
     const statusMap = {
-        ValidationError: 400,
-        NotFound: 404,
-        Conflict: 409
-    };
+    ValidationError: 400,
+    NotFound: 404,
+    Conflict: 409,
+    '22P02': 400,
+    '23502': 400,
+    '23505': 409,
+    '23503': 409,
+    '23514': 400
+};
 
     const status = [400, 404, 409].includes(err.status)
         ? err.status
@@ -20,9 +25,17 @@ function errorHandler(err, req, res, next) {
         500: 'InternalServerError'
     };
 
-    const message = status === 500
-        ? 'Internal server error'
-        : err.message;
+    const databaseMessages = {
+    '22P02': 'Invalid data format',
+    '23502': 'Required field is missing',
+    '23505': 'Record already exists',
+    '23503': 'Related records prevent this operation',
+    '23514': 'Database validation failed'
+};
+
+const message = status === 500
+    ? 'Internal server error'
+    : databaseMessages[err.code] || err.message;
 
     if (status === 500) {
         console.error(err.stack);

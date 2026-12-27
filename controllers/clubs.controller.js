@@ -1,3 +1,4 @@
+
 const service = require('../services/clubs.service');
 
 const meetingDays = [
@@ -118,6 +119,10 @@ function editForm(req, res) {
 async function create(req, res) {
     const club = await service.create(req.validatedBody);
 
+    if (req.baseUrl === '/api/clubs') {
+        return res.status(201).json(club);
+    }
+
     res.redirect(303, `/clubs/${club.id}?msg=created`);
 }
 
@@ -127,11 +132,19 @@ async function update(req, res) {
         req.validatedBody
     );
 
+    if (req.baseUrl === '/api/clubs') {
+        return res.status(200).json(club);
+    }
+
     res.redirect(303, `/clubs/${club.id}?msg=updated`);
 }
 
 async function remove(req, res) {
     await service.remove(req.params.id);
+
+    if (req.baseUrl === '/api/clubs') {
+        return res.status(204).end();
+    }
 
     res.redirect(303, '/clubs?msg=deleted');
 }
